@@ -1,11 +1,13 @@
-# ♠️ Blackjack Console Game
+# ♠️ Blackjack Game
 
-A console-based implementation of the classic Blackjack card game developed in **Java**, with a focus on **Object-Oriented Programming (OOP)** principles and clean project structure.
+An implementation of the classic Blackjack card game developed in **Java**, playable in a simple window or in the terminal, with a focus on **Object-Oriented Programming (OOP)** principles and clean project structure.
 
 ---
 
 ## 🎮 Features
 
+-  Swing GUI that shows both hands, the totals and every step of the round
+-  Terminal version
 -  Standard 52-card deck
 -  Automatic deck shuffling
 -  Player vs Dealer gameplay
@@ -29,7 +31,11 @@ A console-based implementation of the classic Blackjack card game developed in *
 | `Dealer` | Represents the dealer |
 | `Game` | Controls the entire game flow |
 | `GameStatistics` | Tracks wins, losses and draws |
-| `ConsoleUI` | Manages all user interaction with the game |
+| `GameUI` | Interface for everything the game shows or asks |
+| `SwingUI` | Window version of the game, with buttons |
+| `HandPanel` | Shows one hand and its total in the window |
+| `CardView` | Draws one card in the window |
+| `ConsoleUI` | Terminal version of the game |
 | `Main` | Application entry point |
 
 ---
@@ -37,6 +43,7 @@ A console-based implementation of the classic Blackjack card game developed in *
 ## 🛠️ Technologies
 
 - Java
+- Swing
 - Object-Oriented Programming (OOP)
 - Git & GitHub
 - IntelliJ IDEA
@@ -52,6 +59,11 @@ Or compile manually:
 ```bash
 javac src/*.java -d out
 java -cp out Main
+```
+
+This opens the game window. To play in the terminal instead:
+```bash
+java -cp out Main console
 ```
 ---
 

@@ -17,6 +17,18 @@ public class GameStatistics {
         losses++;
     }
 
+    public int getWins(){
+        return wins;
+    }
+
+    public int getDraws(){
+        return draws;
+    }
+
+    public int getLosses(){
+        return losses;
+    }
+
     @Override
     public String toString(){
 

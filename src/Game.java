@@ -1,9 +1,11 @@
-import java.util.Scanner;
-
 public class Game {
 
     private GameStatistics statistics = new GameStatistics();
-    private ConsoleUI ui = new ConsoleUI();
+    private final GameUI ui;
+
+    public Game(GameUI ui){
+        this.ui = ui;
+    }
 
     public void startGame(){
 
@@ -26,6 +28,7 @@ public class Game {
 
             drawFirstTwoCards(player,dealer,deck);
             if(checkBlackjack(player) && !checkBlackjack(dealer)){
+                showDealerSecondCard(dealer);
                 ui.showBlackjackResult("BLACKJACK! You won!");
                 statistics.addWin();
                 if(!endRound(name)){
@@ -33,6 +36,7 @@ public class Game {
                 }
 
             }else if(checkBlackjack(player) && checkBlackjack(dealer)){
+                showDealerSecondCard(dealer);
                 ui.showBlackjackResult("You both have BLACKJACK! Draw!");
                 statistics.addDraw();
                 if(!endRound(name)){
@@ -40,6 +44,7 @@ public class Game {
                 }
 
             }else if(!checkBlackjack(player) && checkBlackjack(dealer)){
+                showDealerSecondCard(dealer);
                 ui.showBlackjackResult("Dealer has BLACKJACK! You lost!");
                 statistics.addLoss();
                 if(!endRound(name)){
@@ -103,8 +108,8 @@ public class Game {
         for(int i = 0; i < 2; i++) {
 
             Card playerCard = deck.drawCard();
-            ui.showPlayerCard(playerCard.toString());
             player.addCard(playerCard);
+            ui.showPlayerCard(playerCard, player.calculateScore());
 
 
             Card dealerCard = deck.drawCard();
@@ -112,7 +117,7 @@ public class Game {
             dealer.addCard(dealerCard);
         }
 
-        ui.showDealerFirstCard(dealer.getCard(0).toString());
+        ui.showDealerFirstCard(dealer.getCard(0), dealer.getCard(0).getValue());
     }
 
 
@@ -135,8 +140,8 @@ public class Game {
 
             if(answer.equals("hit")){
                 Card playerCard = deck.drawCard();
-                ui.showPlayerCard(playerCard.toString());
                 player.addCard(playerCard);
+                ui.showPlayerCard(playerCard, player.calculateScore());
                 if(player.calculateScore() > 21){
                     ui.showPlayerBust(player.calculateScore());
                     statistics.addLoss();
@@ -150,14 +155,20 @@ public class Game {
     }
 
 
+    private void showDealerSecondCard(Player dealer){
+        ui.showDealerSecondCard(dealer.getCard(1), dealer.calculateScore());
+    }
+
+
     private boolean dealerTurn(Player dealer, Deck deck){
 
-        ui.showDealerSecondCard(dealer.getCard(1).toString());
+        showDealerSecondCard(dealer);
 
         while(dealer.calculateScore() < 17){
+            ui.showDealerMustDraw(dealer.calculateScore());
             Card dealerCard = deck.drawCard();
             dealer.addCard(dealerCard);
-            ui.showDealerDraws(dealerCard.toString());
+            ui.showDealerDraws(dealerCard, dealer.calculateScore());
             if(dealer.calculateScore() > 21){
                 statistics.addWin();
                 return true;
@@ -194,7 +205,7 @@ public class Game {
     }
 
     private boolean endRound(String name){
-        ui.showStatistics(statistics.toString());
+        ui.showStatistics(statistics);
         return askPlayer(name);
     }
 }

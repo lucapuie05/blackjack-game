@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class ConsoleUI {
+public class ConsoleUI implements GameUI {
 
     private Scanner sc = new Scanner(System.in);
 
@@ -96,20 +96,20 @@ public class ConsoleUI {
         System.out.println("GOODBYE!");
     }
 
-    public void showPlayerCard(String card){
+    public void showPlayerCard(Card card, int score){
         System.out.println("Your card is: " + card);
     }
 
-    public void showDealerFirstCard(String card){
+    public void showDealerFirstCard(Card card, int score){
         System.out.println();
         System.out.println("Dealer first card is: " + card);
     }
 
-    public void showDealerSecondCard(String card){
+    public void showDealerSecondCard(Card card, int score){
         System.out.println("Dealer second card is: " + card);
     }
 
-    public void showDealerDraws(String card){
+    public void showDealerDraws(Card card, int score){
         System.out.println("Dealer draws: " + card);
     }
 
@@ -126,7 +126,7 @@ public class ConsoleUI {
         System.out.println("Your score is: " + score);
     }
 
-    public void showStatistics(String stats){
+    public void showStatistics(GameStatistics stats){
         System.out.println(stats);
     }
 }
